@@ -1,0 +1,58 @@
+# Node modules
+node_modules/
+
+# Build output
+dist/
+build/
+out/
+
+# Environment files
+.env
+.env.local
+.env.test
+.env.production
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories and files
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+
+# Dependency directories
+/.pnp/
+.pnp.js
+
+# Optional npm cache
+.npm
+
+# Coverage
+coverage/
+
+# Temporary files
+tmp/
+temp/
+
+# Build/test output
+*.tsbuildinfo
+
+# Mac specific
+.Spotlight-V100
+.Trashes
+
+# Lockfiles (commonly committed, so do NOT ignore by default)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
+
+# Keep node_modules where needed (if you have nested packages)
+# Some monorepos prefer to commit lockfiles in root — adjust if neededp
