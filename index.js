@@ -1,26 +1,37 @@
-import express from 'express';
+import express from "express";
+import { check_and_consume_quota, get_quota } from "./db/redis/methods.js";
+import { validateQuotaRequest } from "./middlewares/validateRequest.js";
+import bodyParser from "body-parser";
 
 const app = express();
-const PORT = 3000;
-const users_map = {
-    'shivam' : 10,
-    'john' : 50,
-    'alice' : 20
-}
+const PORT = process.env.APPLICATION_PORT;
 
-app.get('/', (req, res) => {
-  const user = req.query.user;
-  if (user && user in users_map) {
-    if(users_map[user] > 0) {
-        users_map[user] -= 1;
-        res.send(`Hello, ${user}! Your req remaining is: ${users_map[user]}`);
-    } else {
-        res.send(`Hello, ${user}! You have exhausted your req limit.`);
-    }
-  } else {
-    res.send('User not found');
-  }
+app.use(bodyParser.json());
+
+app.post("/check", validateQuotaRequest, async (req, res) => {
+  //check and consume quota
+  const user = req.body.user;
+  const resource = req.body.resource;
+
+  const result = await check_and_consume_quota(user, resource);
+  const status = result.allowed ? 200 : 429;
+  res.status(status).json(result);
 });
+
+app.get("/quota", validateQuotaRequest, async (req, res) => {
+  // Returns current usage, remaining quota, reset time.
+  const user = req.body.user;
+  const resource = req.body.resource;
+
+  const result = await get_quota(user, resource);
+  res.status(200).json(result);
+});
+
+app.get("/config", (req, res) => {
+  // admin: set limits (authenticated)
+});
+
+app.get("/metrics", (req, res) => {});
 
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
